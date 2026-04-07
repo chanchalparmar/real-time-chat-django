@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Chat System</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'styles.css' %}" />
+  </head>
+  <body>
+    <main class="chat-shell">
+      <header class="chat-header">
+        <h1>Real-Time Group Chat</h1>
+        <p>WebSocket room chat</p>
+      </header>
+
+      <section class="controls">
+        <label>
+          Username
+          <input id="usernameInput" type="text" placeholder="Enter username" maxlength="60" />
+        </label>
+        <label>
+          Room
+          <input id="roomInput" type="text" value="general" />
+        </label>
+        <button id="connectBtn" type="button">Join Room</button>
+      </section>
+
+      <section class="status-bar">
+        <span id="connectionState">Disconnected</span>
+        <span id="userCount">Users online: 0</span>
+      </section>
+
+      <section id="messages" class="messages" aria-live="polite"></section>
+      <p id="typingIndicator" class="typing-indicator"></p>
+
+      <form id="chatForm" class="composer">
+        <input id="messageInput" type="text" placeholder="Write a message..." autocomplete="off" />
+        <button type="submit">Send</button>
+      </form>
+    </main>
+
+    <script src="{% static 'app.js' %}"></script>
+  </body>
+</html>
